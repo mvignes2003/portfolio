@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   House, User, Briefcase, FolderGit2, Mail, Globe, 
@@ -50,9 +50,18 @@ export default function App() {
     { id: 'contact', label: 'Contact', icon: Mail },
   ];
 
-  // Smooth scroll handler with clean URL update
+  const isManualScroll = useRef(false);
+  const scrollTimeout = useRef(null);
+  const activeSectionRef = useRef('hero');
+
+  // Smooth scroll handler with clean URL update & scroll-lock to prevent thrashing
   const scrollTo = (id) => {
+    isManualScroll.current = true;
+    clearTimeout(scrollTimeout.current);
+
+    activeSectionRef.current = id;
     setActiveSection(id);
+
     const element = document.getElementById(id);
     if (element) {
       const bodyRect = document.body.getBoundingClientRect().top;
@@ -67,6 +76,11 @@ export default function App() {
       window.history.pushState(null, '', newUrl);
     }
     setMobileMenuOpen(false);
+
+    // Keep manual flag true until smooth scroll completes (750ms)
+    scrollTimeout.current = setTimeout(() => {
+      isManualScroll.current = false;
+    }, 750);
   };
 
   // Initial load check for hash
@@ -83,6 +97,9 @@ export default function App() {
   useEffect(() => {
     let timer;
     const handleScroll = () => {
+      // Prevent scroll-listener from fighting the smooth scroll animation
+      if (isManualScroll.current) return;
+
       const scrollPos = window.scrollY + 180;
 
       for (const item of navItems) {
@@ -91,18 +108,21 @@ export default function App() {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(item.id);
+            if (activeSectionRef.current !== item.id) {
+              activeSectionRef.current = item.id;
+              setActiveSection(item.id);
 
-            // Debounced URL update so rapid scrolling doesn't spam history
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-              if (window.history.replaceState) {
-                const target = item.id === 'hero' ? window.location.pathname + window.location.search : `#${item.id}`;
-                if (window.location.hash !== (item.id === 'hero' ? '' : `#${item.id}`)) {
-                  window.history.replaceState(null, '', target);
+              // Debounced URL update so rapid scrolling doesn't spam history
+              clearTimeout(timer);
+              timer = setTimeout(() => {
+                if (window.history.replaceState) {
+                  const target = item.id === 'hero' ? window.location.pathname + window.location.search : `#${item.id}`;
+                  if (window.location.hash !== (item.id === 'hero' ? '' : `#${item.id}`)) {
+                    window.history.replaceState(null, '', target);
+                  }
                 }
-              }
-            }, 120);
+              }, 120);
+            }
             break;
           }
         }
@@ -113,6 +133,7 @@ export default function App() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       clearTimeout(timer);
+      clearTimeout(scrollTimeout.current);
     };
   }, []);
 
@@ -175,22 +196,19 @@ export default function App() {
 
             {/* Desktop Navigation Items */}
             <div className="hidden md:flex items-center gap-1">
-              {navItems.map((item, index) => {
+              {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <motion.button
+                  <button
                     key={item.id}
-                    initial={{ opacity: 0, y: -5 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.04 * index }}
                     onClick={() => scrollTo(item.id)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors relative cursor-pointer ${
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 relative cursor-pointer ${
                       isActive 
                         ? 'text-[#0f172a] dark:text-[#fafafa]' 
                         : 'text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa]'
                     }`}
                   >
-                    <span className="flex items-center gap-2 relative z-10">
+                    <span className="flex items-center gap-2 relative z-10 pointer-events-none">
                       <item.icon className="w-4 h-4" />
                       <span>{item.label}</span>
                     </span>
@@ -200,10 +218,10 @@ export default function App() {
                       <motion.div
                         layoutId="navbar-indicator"
                         className="absolute inset-0 bg-[#0f172a]/5 dark:bg-white/10 rounded-lg border border-[#0f172a]/10 dark:border-white/15"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        transition={{ type: "spring", stiffness: 450, damping: 35 }}
                       />
                     )}
-                  </motion.button>
+                  </button>
                 );
               })}
 
