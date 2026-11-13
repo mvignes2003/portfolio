@@ -343,6 +343,73 @@ export default function App() {
         <section id="contact" className="min-h-[100vh] flex items-center justify-center" />
       </main>
 
+      {/* 🌟 4. FOOTER */}
+      <footer id="site-footer" className="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#120e22]/70 backdrop-blur-md mt-24">
+        <div className="max-w-5xl mx-auto px-6 py-12">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-8">
+            <div className="space-y-1.5">
+              <p className="text-sm font-bold text-[#0f172a] dark:text-[#fafafa] tracking-tight">
+                Vignesh M
+              </p>
+              <p className="text-xs text-[#475569] dark:text-[#a1a1aa] max-w-xs leading-relaxed">
+                Software Engineer · Backend & Cloud · Open to opportunities
+              </p>
+            </div>
+            
+            <nav className="flex flex-wrap gap-x-5 gap-y-2">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollTo(item.id)}
+                  className="text-xs text-[#475569] hover:text-[#0f172a] dark:text-[#a1a1aa] dark:hover:text-[#fafafa] transition-colors font-medium cursor-pointer"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          <div className="h-px bg-slate-200/80 dark:border-white/10 mb-6" />
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-xs text-[#475569] dark:text-[#a1a1aa]">
+              © {new Date().getFullYear()} Vignesh M. All rights reserved.
+            </p>
+
+            {/* Social icon buttons */}
+            <div className="flex items-center gap-3">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#120e22] flex items-center justify-center text-[#475569] hover:text-[#0f172a] dark:text-[#a1a1aa] dark:hover:text-[#fafafa] hover:border-slate-400 dark:hover:border-white/30 transition-all duration-200"
+                title="GitHub"
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+              </a>
+
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#120e22] flex items-center justify-center text-[#475569] hover:text-[#0f172a] dark:text-[#a1a1aa] dark:hover:text-[#fafafa] hover:border-slate-400 dark:hover:border-white/30 transition-all duration-200"
+                title="LinkedIn"
+              >
+                <LinkedinIcon className="w-3.5 h-3.5" />
+              </a>
+
+              <button
+                onClick={() => scrollTo('contact')}
+                className="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#120e22] flex items-center justify-center text-[#475569] hover:text-[#0f172a] dark:text-[#a1a1aa] dark:hover:text-[#fafafa] hover:border-slate-400 dark:hover:border-white/30 transition-all duration-200 cursor-pointer"
+                title="Email"
+              >
+                <Mail className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+
     </div>
   );
 }
