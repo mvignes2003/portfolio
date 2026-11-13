@@ -259,24 +259,12 @@ export default function App() {
 
       {/* 🌟 3. MAIN CONTAINER */}
       <main className="relative z-10 min-h-screen pt-24 px-6 max-w-7xl mx-auto flex flex-col justify-center items-center">
-        
-        {/* Navigation Anchor */}
-        <div id="hero" className="w-full py-32 flex flex-col items-center justify-center text-center">
-          <p className="text-sm font-medium text-purple-600 dark:text-purple-400 mb-2">Portfolio UI Ready</p>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-[#0f172a] dark:text-white">
-            Vignesh M
-          </h1>
-          <p className="mt-4 text-base text-[#475569] dark:text-[#a1a1aa] max-w-md">
-            Top Navbar & Left Floating Side Menu matching <span className="font-semibold text-purple-600 dark:text-purple-400">stellar2703</span>.
-          </p>
-        </div>
-
-        {/* Minimal Anchor Placeholders for active section spy */}
-        <div id="skills" className="w-full py-16" />
-        <div id="experience" className="w-full py-16" />
-        <div id="projects" className="w-full py-16" />
-        <div id="contact" className="w-full py-16" />
-
+        {/* Navigation Anchors for Section Spy */}
+        <div id="hero" className="w-full min-h-screen" />
+        <div id="skills" className="w-full min-h-screen" />
+        <div id="experience" className="w-full min-h-screen" />
+        <div id="projects" className="w-full min-h-screen" />
+        <div id="contact" className="w-full min-h-screen" />
       </main>
 
     </div>
