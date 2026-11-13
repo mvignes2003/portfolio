@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   House, User, Briefcase, FolderGit2, Mail, Globe, 
   Sun, Moon, Menu, X 
@@ -41,42 +42,6 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Active Section Spy
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['hero', 'skills', 'experience', 'projects', 'contact'];
-      const scrollPos = window.scrollY + 200;
-
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(id);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollTo = (id) => {
-    setActiveSection(id);
-    const element = document.getElementById(id);
-    if (element) {
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const offset = elementRect - bodyRect - 80;
-      window.scrollTo({ top: offset, behavior: 'smooth' });
-    }
-    setMobileMenuOpen(false);
-  };
-
-  // Nav Items matching stellar2703 (Blog removed since it was empty)
   const navItems = [
     { id: 'hero', label: 'Home', icon: House },
     { id: 'skills', label: 'Skills', icon: User },
@@ -85,7 +50,73 @@ export default function App() {
     { id: 'contact', label: 'Contact', icon: Mail },
   ];
 
-  // Left Floating Dock Items (LeetCode and Credly removed as requested)
+  // Smooth scroll handler with clean URL update
+  const scrollTo = (id) => {
+    setActiveSection(id);
+    const element = document.getElementById(id);
+    if (element) {
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const offset = elementRect - bodyRect - 75;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+
+    // Update URL hash cleanly
+    if (window.history.pushState) {
+      const newUrl = id === 'hero' ? window.location.pathname + window.location.search : `#${id}`;
+      window.history.pushState(null, '', newUrl);
+    }
+    setMobileMenuOpen(false);
+  };
+
+  // Initial load check for hash
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && navItems.some(item => item.id === hash)) {
+      setTimeout(() => {
+        scrollTo(hash);
+      }, 100);
+    }
+  }, []);
+
+  // Scroll Spy: Update active section and URL hash while scrolling
+  useEffect(() => {
+    let timer;
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 180;
+
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveSection(item.id);
+
+            // Debounced URL update so rapid scrolling doesn't spam history
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              if (window.history.replaceState) {
+                const target = item.id === 'hero' ? window.location.pathname + window.location.search : `#${item.id}`;
+                if (window.location.hash !== (item.id === 'hero' ? '' : `#${item.id}`)) {
+                  window.history.replaceState(null, '', target);
+                }
+              }
+            }, 120);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearTimeout(timer);
+    };
+  }, []);
+
+  // Left Floating Dock Items (Clean, matching screenshot)
   const leftDockItems = [
     { 
       label: 'GitHub', 
@@ -100,11 +131,13 @@ export default function App() {
     { 
       label: 'Portfolio', 
       href: '#hero', 
+      onClick: (e) => { e.preventDefault(); scrollTo('hero'); },
       icon: <Globe className="w-[18px] h-[18px] flex-shrink-0 text-violet-600 dark:text-violet-400" /> 
     },
     { 
       label: 'Email', 
-      href: 'mailto:vignesh@example.com', 
+      href: '#contact', 
+      onClick: (e) => { e.preventDefault(); scrollTo('contact'); },
       icon: <Mail className="w-[18px] h-[18px] flex-shrink-0 text-[#EA4335]" /> 
     },
   ];
@@ -125,7 +158,7 @@ export default function App() {
         }}
       />
 
-      {/* 🌟 1. TOP NAVBAR (Clean UI matching https://stellar2703.github.io/) */}
+      {/* 🌟 1. TOP NAVBAR (Fluid gliding indicator with exact stellar2703 UI) */}
       <nav 
         className="fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 bg-white/85 dark:bg-[#120e22]/85 border-slate-200/80 dark:border-purple-500/15 backdrop-blur-md"
       >
@@ -142,28 +175,35 @@ export default function App() {
 
             {/* Desktop Navigation Items */}
             <div className="hidden md:flex items-center gap-1">
-              {navItems.map((item) => {
+              {navItems.map((item, index) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.04 * index }}
                     onClick={() => scrollTo(item.id)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors relative ${
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors relative cursor-pointer ${
                       isActive 
                         ? 'text-[#0f172a] dark:text-[#fafafa]' 
                         : 'text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa]'
                     }`}
                   >
-                    <span className="flex items-center gap-2">
+                    <span className="flex items-center gap-2 relative z-10">
                       <item.icon className="w-4 h-4" />
                       <span>{item.label}</span>
                     </span>
 
-                    {/* Active highlight pill outline & background matching stellar2703 */}
+                    {/* Fluid Gliding Spring Layout Indicator matching stellar2703 */}
                     {isActive && (
-                      <div className="absolute inset-0 bg-[#0f172a]/5 dark:bg-white/10 rounded-lg border border-[#0f172a]/10 dark:border-white/15 pointer-events-none transition-all" />
+                      <motion.div
+                        layoutId="navbar-indicator"
+                        className="absolute inset-0 bg-[#0f172a]/5 dark:bg-white/10 rounded-lg border border-[#0f172a]/10 dark:border-white/15"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
 
@@ -174,7 +214,7 @@ export default function App() {
               <button
                 onClick={() => setIsDark(!isDark)}
                 aria-label="Toggle Theme"
-                className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa] transition-colors active:scale-95"
+                className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa] transition-colors active:scale-95 cursor-pointer"
                 title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
               >
                 {isDark ? (
@@ -208,39 +248,53 @@ export default function App() {
         </div>
 
         {/* Mobile Slide Drawer with Backdrop */}
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-40 md:hidden">
-            <div 
-              onClick={() => setMobileMenuOpen(false)}
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" 
-            />
-            <div className="absolute right-0 top-0 bottom-0 w-64 bg-[#eef2ff] dark:bg-[#120e22] border-l border-slate-200 dark:border-white/10 p-6 shadow-2xl flex flex-col gap-2 pt-20">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollTo(item.id)}
-                  className={`flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition text-left ${
-                    activeSection === item.id 
-                      ? 'bg-black/5 dark:bg-white/10 text-[#0f172a] dark:text-[#fafafa] font-semibold' 
-                      : 'text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa]'
-                  }`}
-                >
-                  <item.icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 md:hidden"
+            >
+              <div 
+                onClick={() => setMobileMenuOpen(false)}
+                className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" 
+              />
+              <motion.div 
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                className="absolute right-0 top-0 bottom-0 w-64 bg-[#eef2ff] dark:bg-[#120e22] border-l border-slate-200 dark:border-white/10 p-6 shadow-2xl flex flex-col gap-2 pt-20"
+              >
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollTo(item.id)}
+                    className={`flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition text-left ${
+                      activeSection === item.id 
+                        ? 'bg-black/5 dark:bg-white/10 text-[#0f172a] dark:text-[#fafafa] font-semibold' 
+                        : 'text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa]'
+                    }`}
+                  >
+                    <item.icon className="w-4 h-4" />
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
-      {/* 🚀 2. LEFT FLOATING SIDE MENU (LeetCode & Credly removed) */}
+      {/* 🚀 2. LEFT FLOATING SIDE MENU */}
       <aside className="fixed left-5 top-1/2 -translate-y-1/2 z-50 hidden lg:block">
         <div className="flex flex-col gap-2 p-1.5 rounded-2xl bg-white/90 dark:bg-[#120e22]/90 border border-black/5 dark:border-white/10 shadow-lg backdrop-blur-md">
           {leftDockItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
+              onClick={item.onClick}
               target={item.href.startsWith('http') ? '_blank' : '_self'}
               rel="noopener noreferrer"
               className="group relative flex items-center justify-center w-10 h-10 rounded-full bg-transparent transition-all duration-200 ease-out hover:scale-110"
@@ -257,14 +311,13 @@ export default function App() {
         </div>
       </aside>
 
-      {/* 🌟 3. MAIN CONTAINER */}
-      <main className="relative z-10 min-h-screen pt-24 px-6 max-w-7xl mx-auto flex flex-col justify-center items-center">
-        {/* Navigation Anchors for Section Spy */}
-        <div id="hero" className="w-full min-h-screen" />
-        <div id="skills" className="w-full min-h-screen" />
-        <div id="experience" className="w-full min-h-screen" />
-        <div id="projects" className="w-full min-h-screen" />
-        <div id="contact" className="w-full min-h-screen" />
+      {/* 🌟 3. SECTIONS (Configured with clean heights for smooth scroll switching) */}
+      <main className="relative z-10 max-w-7xl mx-auto px-6">
+        <section id="hero" className="min-h-[100vh] flex items-center justify-center" />
+        <section id="skills" className="min-h-[100vh] flex items-center justify-center" />
+        <section id="experience" className="min-h-[100vh] flex items-center justify-center" />
+        <section id="projects" className="min-h-[100vh] flex items-center justify-center" />
+        <section id="contact" className="min-h-[100vh] flex items-center justify-center" />
       </main>
 
     </div>
