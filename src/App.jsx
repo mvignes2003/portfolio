@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  House, User, Briefcase, FolderGit2, Mail, 
+  House, User, Briefcase, FolderGit2, Mail, Globe, 
   Sun, Moon, Menu, X 
 } from 'lucide-react';
 
@@ -100,12 +100,12 @@ export default function App() {
     { 
       label: 'Portfolio', 
       href: '#hero', 
-      icon: <span className="w-4 h-4 rounded-full bg-[#9d7cfc] inline-block shadow-sm" /> 
+      icon: <Globe className="w-[18px] h-[18px] flex-shrink-0 text-violet-600 dark:text-violet-400" /> 
     },
     { 
       label: 'Email', 
       href: 'mailto:vignesh@example.com', 
-      icon: <span className="w-4 h-4 rounded-[5px] bg-[#ea4335] inline-block shadow-sm" /> 
+      icon: <Mail className="w-[18px] h-[18px] flex-shrink-0 text-[#EA4335]" /> 
     },
   ];
 
