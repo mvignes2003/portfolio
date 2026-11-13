@@ -5,7 +5,7 @@ import {
   Sun, Moon, Menu, X 
 } from 'lucide-react';
 
-// Brand SVGs matching stellar2703
+// Brand SVGs
 function GithubIcon({ className = "w-5 h-5" }) {
   return (
     <svg className={className} fill="currentColor" viewBox="0 0 24 24">
@@ -145,7 +145,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#eef2ff] dark:bg-[#090714] text-[#0f172a] dark:text-[#fafafa] font-sans relative selection:bg-purple-600 selection:text-white transition-colors duration-300">
       
-      {/* Subtle Background Radial Grid Pattern matching stellar2703 */}
+      {/* Background Radial Grid Pattern */}
       <div 
         className="fixed inset-0 pointer-events-none opacity-40 z-0"
         style={{
@@ -158,7 +158,7 @@ export default function App() {
         }}
       />
 
-      {/* 🌟 1. TOP NAVBAR (Identical to https://stellar2703.github.io/) */}
+      {/* 🌟 1. TOP NAVBAR */}
       <nav 
         className="fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 bg-white/95 dark:bg-[#120e22]/95 border-slate-200/80 dark:border-purple-500/15 backdrop-blur-md"
       >
@@ -195,7 +195,7 @@ export default function App() {
                       <span>{item.label}</span>
                     </span>
 
-                    {/* Fluid Gliding Spring Layout Indicator matching stellar2703 */}
+                    {/* Fluid Gliding Spring Layout Indicator */}
                     {isActive && (
                       <motion.div
                         layoutId="navbar-indicator"
