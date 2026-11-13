@@ -158,9 +158,9 @@ export default function App() {
         }}
       />
 
-      {/* 🌟 1. TOP NAVBAR (Fluid gliding indicator with exact stellar2703 UI) */}
+      {/* 🌟 1. TOP NAVBAR (Identical to https://stellar2703.github.io/) */}
       <nav 
-        className="fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 bg-white/85 dark:bg-[#120e22]/85 border-slate-200/80 dark:border-purple-500/15 backdrop-blur-md"
+        className="fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 bg-white/95 dark:bg-[#120e22]/95 border-slate-200/80 dark:border-purple-500/15 backdrop-blur-md"
       >
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
@@ -225,20 +225,20 @@ export default function App() {
               </button>
             </div>
 
-            {/* Mobile Menu Actions */}
+            {/* Mobile Menu Actions (Moon + Hamburger/Close - Exactly matching Image 2) */}
             <div className="flex items-center gap-2 md:hidden">
               <button
                 onClick={() => setIsDark(!isDark)}
                 className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa] transition-colors"
                 aria-label="Toggle Theme"
               >
-                {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+                {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5" />}
               </button>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa] transition-colors"
-                aria-label="Open Menu"
+                aria-label={mobileMenuOpen ? "Close Menu" : "Open Menu"}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -246,46 +246,51 @@ export default function App() {
 
           </div>
         </div>
+      </nav>
 
-        {/* Mobile Slide Drawer with Backdrop */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
+      {/* 🌟 2. MOBILE DRAWER (Exact matching Image 2, sits cleanly under navbar at z-40) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-40 md:hidden">
+            {/* Backdrop */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 md:hidden"
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="absolute inset-0 bg-black/40 backdrop-blur-sm" 
+            />
+
+            {/* Slide-out Drawer Panel */}
+            <motion.div 
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              className="absolute right-0 top-0 bottom-0 w-64 bg-[#f8fafc] dark:bg-[#120e22] border-l border-slate-200/80 dark:border-white/10 p-6 shadow-2xl flex flex-col gap-2 pt-20"
             >
-              <div 
-                onClick={() => setMobileMenuOpen(false)}
-                className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" 
-              />
-              <motion.div 
-                initial={{ x: '100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '100%' }}
-                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                className="absolute right-0 top-0 bottom-0 w-64 bg-[#eef2ff] dark:bg-[#120e22] border-l border-slate-200 dark:border-white/10 p-6 shadow-2xl flex flex-col gap-2 pt-20"
-              >
-                {navItems.map((item) => (
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
                   <button
                     key={item.id}
                     onClick={() => scrollTo(item.id)}
-                    className={`flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition text-left ${
-                      activeSection === item.id 
-                        ? 'bg-black/5 dark:bg-white/10 text-[#0f172a] dark:text-[#fafafa] font-semibold' 
-                        : 'text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa]'
+                    className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-left ${
+                      isActive 
+                        ? 'bg-[#0f172a]/5 dark:bg-white/10 text-[#0f172a] dark:text-[#fafafa] font-semibold' 
+                        : 'text-[#475569] dark:text-[#a1a1aa] hover:bg-[#0f172a]/5 dark:hover:bg-white/5 hover:text-[#0f172a] dark:hover:text-[#fafafa]'
                     }`}
                   >
-                    <item.icon className="w-4 h-4" />
+                    <item.icon className="w-5 h-5" />
                     <span>{item.label}</span>
                   </button>
-                ))}
-              </motion.div>
+                );
+              })}
             </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* 🚀 2. LEFT FLOATING SIDE MENU */}
       <aside className="fixed left-5 top-1/2 -translate-y-1/2 z-50 hidden lg:block">
