@@ -504,7 +504,7 @@ export default function App() {
 
             {/* Story Bio */}
             <div className="p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-[#120e22]/85 border border-slate-200/90 dark:border-white/10 backdrop-blur-sm shadow-sm">
-              <div className="space-y-4 text-sm sm:text-[16px] text-[#475569] dark:text-[#a1a1aa] leading-relaxed max-w-3xl">
+              <div className="space-y-4 text-sm sm:text-[16px] text-[#475569] dark:text-[#a1a1aa] leading-relaxed">
                 <div className="flex items-start gap-3.5">
                   <span className="w-2 h-2 rounded-full bg-indigo-500/80 dark:bg-purple-400/80 ring-4 ring-indigo-50 dark:ring-purple-500/15 mt-[9px] flex-shrink-0" />
                   <p>
@@ -574,7 +574,7 @@ export default function App() {
 
       {/* 🌟 4. FOOTER */}
       <footer id="site-footer" className="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#120e22]/70 backdrop-blur-md mt-24">
-        <div className="max-w-5xl mx-auto px-6 py-12">
+        <div className="max-w-5xl mx-auto px-6 lg:pl-16 xl:px-6 py-12">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-8">
             <div className="space-y-1.5">
               <p className="text-sm font-bold text-[#0f172a] dark:text-[#fafafa] tracking-tight">
