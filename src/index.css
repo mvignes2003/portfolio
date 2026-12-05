@@ -5,29 +5,11 @@
 :root {
   --background: #eef2ff;
   --foreground: #0f172a;
-  --muted: #475569;
-  --border: rgba(99, 102, 241, 0.12);
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --accent: #6366f1;
-  --glass-bg: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(99, 102, 241, 0.08);
-  --shadow: 0 10px 30px -3px rgba(99, 102, 241, 0.05), 0 4px 12px -2px rgba(99, 102, 241, 0.02);
-  --grid-color: rgba(99, 102, 241, 0.05);
 }
 
 .dark {
   --background: #090714;
   --foreground: #fafafa;
-  --muted: #a1a1aa;
-  --border: rgba(168, 85, 247, 0.18);
-  --card: #120e22;
-  --card-foreground: #fafafa;
-  --accent: #a855f7;
-  --glass-bg: rgba(18, 14, 34, 0.85);
-  --glass-border: rgba(168, 85, 247, 0.08);
-  --shadow: 0 10px 30px -3px rgba(0, 0, 0, 0.6);
-  --grid-color: rgba(168, 85, 247, 0.05);
 }
 
 body {
