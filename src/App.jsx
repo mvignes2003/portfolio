@@ -2,9 +2,19 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   House, User, Briefcase, FolderGit2, Mail, Globe,
-  Sun, Moon, Menu, X, ArrowDown, Download, Code2, Server, Cloud
+  Sun, Moon, Menu, X
 } from 'lucide-react';
-import profileImg from './assets/profile.png';
+import HomeSection from './components/HomeSection';
+import SkillsSection from './components/SkillsSection';
+import ExperienceSection from './components/ExperienceSection';
+import ProjectsSection from './components/ProjectsSection';
+import ContactSection from './components/ContactSection';
+
+const PROFILE_LINKS = {
+  email: 'mvignes2003@gmail.com',
+  github: 'https://github.com/mvignes2003',
+  linkedin: 'https://www.linkedin.com',
+};
 
 // Brand SVGs
 function GithubIcon({ className = "w-5 h-5" }) {
@@ -23,49 +33,6 @@ function LinkedinIcon({ className = "w-5 h-5" }) {
   );
 }
 
-const HERO_ROLES = [
-  'PHP & Laravel Developer',
-  'Backend Developer',
-  'Deployment & Cloud Enthusiast',
-];
-
-function TypewriterRole({ texts }) {
-  const [displayed, setDisplayed] = useState('');
-  const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState('typing');
-
-  useEffect(() => {
-    const current = texts[index % texts.length];
-    let timer;
-
-    if (phase === 'typing') {
-      if (displayed.length < current.length) {
-        timer = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 80);
-      } else {
-        timer = setTimeout(() => setPhase('pausing'), 1800);
-      }
-    } else if (phase === 'pausing') {
-      timer = setTimeout(() => setPhase('deleting'), 400);
-    } else if (displayed.length > 0) {
-      timer = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40);
-    } else {
-      timer = setTimeout(() => {
-        setIndex((prev) => prev + 1);
-        setPhase('typing');
-      }, 120);
-    }
-
-    return () => clearTimeout(timer);
-  }, [displayed, phase, index, texts]);
-
-  return (
-    <span className="inline-flex items-center">
-      <span>{displayed}</span>
-      <span className="animate-pulse text-indigo-500 dark:text-purple-400 ml-0.5 font-normal">|</span>
-    </span>
-  );
-}
-
 const NAV_ITEMS = [
   { id: 'hero', label: 'Home', icon: House },
   { id: 'skills', label: 'Skills', icon: User },
@@ -74,10 +41,13 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [resumeNote, setResumeNote] = useState('');
 
   // Theme state: defaults to Light Mode (false) on first visit
   const [isDark, setIsDark] = useState(() => {
@@ -99,24 +69,6 @@ export default function App() {
   const scrollTimeout = useRef(null);
   const activeSectionRef = useRef('hero');
 
-  const handleResumeDownload = async () => {
-    try {
-      const res = await fetch('/resume.pdf', { method: 'HEAD' });
-      const contentType = res.headers.get('content-type') || '';
-      if (res.ok && contentType.includes('pdf')) {
-        const link = document.createElement('a');
-        link.href = '/resume.pdf';
-        link.download = 'Vignesh_M_Resume.pdf';
-        link.click();
-        return;
-      }
-    } catch {
-      // Fall through to inline notice when resume.pdf is not present yet
-    }
-    setResumeNote('Resume PDF coming soon — feel free to contact me directly.');
-    setTimeout(() => setResumeNote(''), 3500);
-  };
-
   // Smooth scroll handler with clean URL update & scroll-lock to prevent thrashing
   const scrollTo = useCallback((id) => {
     isManualScroll.current = true;
@@ -133,10 +85,12 @@ export default function App() {
       window.scrollTo({ top: offset, behavior: 'smooth' });
     }
 
-    // Update URL hash cleanly
+    // Update clean path URL without '#'
     if (window.history.pushState) {
-      const newUrl = id === 'hero' ? window.location.pathname + window.location.search : `#${id}`;
-      window.history.pushState(null, '', newUrl);
+      const newUrl = id === 'hero' ? '/' : `/${id}`;
+      if (window.location.pathname !== newUrl || window.location.hash) {
+        window.history.pushState(null, '', newUrl);
+      }
     }
     setMobileMenuOpen(false);
 
@@ -146,18 +100,49 @@ export default function App() {
     }, 750);
   }, []);
 
-  // Initial load check for hash
+  // Always start at Home (top) and clean '/' URL on any page load/refresh
   useEffect(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash && NAV_ITEMS.some((item) => item.id === hash)) {
-      const timer = setTimeout(() => {
-        scrollTo(hash);
-      }, 100);
-      return () => clearTimeout(timer);
-    }
-  }, [scrollTo]);
+    isManualScroll.current = true;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    activeSectionRef.current = 'hero';
 
-  // Scroll Spy: Update active section and URL hash while scrolling
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.replaceState(null, '', '/');
+    }
+
+    const timer = setTimeout(() => {
+      isManualScroll.current = false;
+    }, 150);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Support browser Back/Forward navigation across clean paths
+  useEffect(() => {
+    const handlePopState = () => {
+      const pathId = window.location.pathname.replace(/^\/+/, '');
+      const targetId = NAV_ITEMS.some((item) => item.id === pathId) ? pathId : 'hero';
+      isManualScroll.current = true;
+      clearTimeout(scrollTimeout.current);
+      activeSectionRef.current = targetId;
+      setActiveSection(targetId);
+
+      const element = document.getElementById(targetId);
+      if (element) {
+        const bodyRect = document.body.getBoundingClientRect().top;
+        const elementRect = element.getBoundingClientRect().top;
+        window.scrollTo({ top: elementRect - bodyRect - 75, behavior: 'smooth' });
+      }
+
+      scrollTimeout.current = setTimeout(() => {
+        isManualScroll.current = false;
+      }, 750);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Scroll Spy: Update active section and clean URL path while scrolling
   useEffect(() => {
     let timer;
     const handleScroll = () => {
@@ -165,6 +150,22 @@ export default function App() {
       if (isManualScroll.current) return;
 
       const scrollPos = window.scrollY + 180;
+      const isAtBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+
+      if (isAtBottom) {
+        if (activeSectionRef.current !== 'contact') {
+          activeSectionRef.current = 'contact';
+          setActiveSection('contact');
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            if (window.history.replaceState && window.location.pathname !== '/contact') {
+              window.history.replaceState(null, '', '/contact');
+            }
+          }, 120);
+        }
+        return;
+      }
 
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
@@ -180,8 +181,8 @@ export default function App() {
               clearTimeout(timer);
               timer = setTimeout(() => {
                 if (window.history.replaceState) {
-                  const target = item.id === 'hero' ? window.location.pathname + window.location.search : `#${item.id}`;
-                  if (window.location.hash !== (item.id === 'hero' ? '' : `#${item.id}`)) {
+                  const target = item.id === 'hero' ? '/' : `/${item.id}`;
+                  if (window.location.pathname !== target || window.location.hash) {
                     window.history.replaceState(null, '', target);
                   }
                 }
@@ -205,23 +206,23 @@ export default function App() {
   const leftDockItems = [
     {
       label: 'GitHub',
-      href: 'https://github.com',
+      href: PROFILE_LINKS.github,
       icon: <GithubIcon className="w-[18px] h-[18px] flex-shrink-0 fill-current text-black dark:text-white" />
     },
     {
       label: 'LinkedIn',
-      href: 'https://linkedin.com',
+      href: PROFILE_LINKS.linkedin,
       icon: <LinkedinIcon className="w-[18px] h-[18px] flex-shrink-0 fill-current text-[#0A66C2]" />
     },
     {
       label: 'Portfolio',
-      href: '#hero',
+      href: '/',
       sectionId: 'hero',
       icon: <Globe className="w-[18px] h-[18px] flex-shrink-0 text-violet-600 dark:text-violet-400" />
     },
     {
       label: 'Email',
-      href: '#contact',
+      href: '/contact',
       sectionId: 'contact',
       icon: <Mail className="w-[18px] h-[18px] flex-shrink-0 text-[#EA4335]" />
     },
@@ -397,184 +398,17 @@ export default function App() {
       </aside>
 
       {/* 🌟 3. SECTIONS (Configured with clean heights for smooth scroll switching) */}
-      <main className="relative z-10 max-w-5xl mx-auto px-6 lg:pl-16 xl:px-6">
-        <section id="hero" className="pt-28 sm:pt-32 pb-10 sm:pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-7 lg:gap-12">
-            {/* Left Intro & Actions (Below photo on mobile, left on desktop) */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="order-2 lg:order-1 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left"
-            >
-              <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-indigo-600 dark:text-purple-400 mb-3">
-                Hi, my name is
-              </p>
-
-              <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-[#0f172a] dark:text-[#fafafa]">
-                Vignesh M
-              </h1>
-
-              <div className="mt-4 sm:mt-5 text-lg sm:text-2xl font-semibold text-[#334155] dark:text-[#d4d4d8] min-h-[1.6em] flex items-center justify-center lg:justify-start">
-                <TypewriterRole texts={HERO_ROLES} />
-              </div>
-
-              <p className="mt-4 text-sm sm:text-base text-[#475569] dark:text-[#a1a1aa] leading-relaxed max-w-xl">
-                PHP &amp; Laravel Developer passionate about building dynamic and scalable web applications. Skilled in backend development, database management, and live server deployment. Currently exploring DevOps practices, Linux, and AWS Cloud to expand my technical expertise.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <button
-                  onClick={() => scrollTo('projects')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0f172a] text-white dark:bg-[#fafafa] dark:text-[#090714] text-sm font-semibold hover:opacity-90 hover:-translate-y-0.5 transition-all duration-200 shadow-sm cursor-pointer"
-                >
-                  <span>View Projects</span>
-                  <ArrowDown className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleResumeDownload}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 dark:border-white/15 bg-white/75 dark:bg-white/5 text-[#0f172a] dark:text-[#fafafa] text-sm font-medium hover:bg-white dark:hover:bg-white/10 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
-                >
-                  <Download className="w-4 h-4 text-indigo-600 dark:text-purple-400" />
-                  <span>Download Resume</span>
-                </button>
-              </div>
-
-              {resumeNote && (
-                <p className="mt-3 text-xs font-medium text-indigo-600 dark:text-purple-400">
-                  {resumeNote}
-                </p>
-              )}
-
-              {/* Mobile Social Links (Visible when left floating dock is hidden) */}
-              <div className="mt-7 flex lg:hidden items-center gap-3">
-                {leftDockItems.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={item.sectionId ? (e) => { e.preventDefault(); scrollTo(item.sectionId); } : undefined}
-                    target={item.href.startsWith('http') ? '_blank' : '_self'}
-                    rel="noopener noreferrer"
-                    title={item.label}
-                    className="w-10 h-10 rounded-full border border-slate-200/90 dark:border-white/10 bg-white/80 dark:bg-[#120e22]/80 flex items-center justify-center shadow-sm hover:scale-105 transition-transform"
-                  >
-                    {item.icon}
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Right Profile Portrait (Top on mobile, right on desktop) */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.08, ease: 'easeOut' }}
-              className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end"
-            >
-              <div className="relative w-48 sm:w-56 lg:w-[310px] rounded-2xl overflow-hidden border border-slate-300/80 dark:border-white/15 bg-[#dbd7d0] dark:bg-[#120e22] shadow-md shadow-slate-900/10 dark:shadow-black/50">
-                <img
-                  src={profileImg}
-                  alt="Vignesh M"
-                  width={310}
-                  height={385}
-                  loading="eager"
-                  decoding="sync"
-                  className="w-full h-auto block"
-                />
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* 🌟 ABOUT ME SECTION */}
-        <section id="about" className="pt-10 sm:pt-12 pb-16 sm:pb-20 border-t border-indigo-200/90 dark:border-white/15">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-          >
-            <div className="mb-8 text-center">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a] dark:text-[#fafafa]">
-                About Me
-              </h2>
-            </div>
-
-            {/* Story Bio */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white/85 dark:bg-[#120e22]/85 border border-slate-200/90 dark:border-white/10 backdrop-blur-sm shadow-sm">
-              <div className="space-y-4 text-sm sm:text-[16px] text-[#475569] dark:text-[#a1a1aa] leading-relaxed">
-                <div className="flex items-start gap-3.5">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500/80 dark:bg-purple-400/80 ring-4 ring-indigo-50 dark:ring-purple-500/15 mt-[9px] flex-shrink-0" />
-                  <p>
-                    I&apos;m a <span className="font-medium text-[#0f172a] dark:text-[#fafafa]">PHP &amp; Laravel Developer</span> working in the <span className="font-medium text-[#0f172a] dark:text-[#fafafa]">Higher Education IT sector</span>, developing dynamic and scalable web applications to support academic and institutional workflows.
-                  </p>
-                </div>
-                <div className="flex items-start gap-3.5">
-                  <span className="w-2 h-2 rounded-full bg-indigo-500/80 dark:bg-purple-400/80 ring-4 ring-indigo-50 dark:ring-purple-500/15 mt-[9px] flex-shrink-0" />
-                  <p>
-                    I handle <span className="font-medium text-[#0f172a] dark:text-[#fafafa]">backend development, database design, live server deployments</span>, and production maintenance. I&apos;m also continuously expanding my knowledge of <span className="font-medium text-[#0f172a] dark:text-[#fafafa]">Linux, DevOps practices, and AWS Cloud</span>.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Clean Focus Cards Below */}
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[
-                {
-                  tag: 'Development',
-                  title: 'Application Development',
-                  desc: 'Dynamic PHP & Laravel web applications, clean backend logic, and database architecture.',
-                  icon: Code2,
-                },
-                {
-                  tag: 'Operations',
-                  title: 'Deployment & Maintenance',
-                  desc: 'Taking projects to live servers, configuring environments, and keeping production reliable.',
-                  icon: Server,
-                },
-                {
-                  tag: 'Cloud & Infra',
-                  title: 'Cloud & DevOps Learning',
-                  desc: 'Continuously growing practical skills in Linux administration, DevOps workflows, and AWS Cloud.',
-                  icon: Cloud,
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="p-6 rounded-2xl bg-white/85 dark:bg-[#120e22]/85 border border-slate-200/90 dark:border-white/10 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-indigo-300/80 dark:hover:border-purple-500/35 transition-all duration-200"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-purple-500/15 border border-indigo-100 dark:border-purple-500/25 flex items-center justify-center">
-                      <item.icon className="w-4 h-4 text-indigo-600 dark:text-purple-400" />
-                    </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-[#475569] dark:text-[#a1a1aa]">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-semibold text-[#0f172a] dark:text-[#fafafa]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs sm:text-[13px] text-[#475569] dark:text-[#a1a1aa] leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-
-        <section id="skills" className="min-h-[100vh] flex items-center justify-center" />
-        <section id="experience" className="min-h-[100vh] flex items-center justify-center" />
-        <section id="projects" className="min-h-[100vh] flex items-center justify-center" />
-        <section id="contact" className="min-h-[100vh] flex items-center justify-center" />
+      <main className="relative z-10 max-w-5xl mx-auto px-6 lg:pl-24 lg:pr-8 xl:px-6">
+        <HomeSection scrollTo={scrollTo} socialLinks={leftDockItems} />
+        <SkillsSection />
+        <ExperienceSection />
+        <ProjectsSection />
+        <ContactSection links={PROFILE_LINKS} />
       </main>
 
       {/* 🌟 4. FOOTER */}
-      <footer id="site-footer" className="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#120e22]/70 backdrop-blur-md mt-24">
-        <div className="max-w-5xl mx-auto px-6 lg:pl-16 xl:px-6 py-12">
+      <footer id="site-footer" className="relative z-10 border-t border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#120e22]/70 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-6 lg:pl-24 lg:pr-8 xl:px-6 py-12">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 mb-8">
             <div className="space-y-1.5">
               <p className="text-sm font-bold text-[#0f172a] dark:text-[#fafafa] tracking-tight">
@@ -608,7 +442,7 @@ export default function App() {
             {/* Social icon buttons */}
             <div className="flex items-center gap-3">
               <a
-                href="https://github.com"
+                href={PROFILE_LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#120e22] flex items-center justify-center text-[#475569] hover:text-[#0f172a] dark:text-[#a1a1aa] dark:hover:text-[#fafafa] hover:border-slate-400 dark:hover:border-white/30 transition-all duration-200"
@@ -618,7 +452,7 @@ export default function App() {
               </a>
 
               <a
-                href="https://linkedin.com"
+                href={PROFILE_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#120e22] flex items-center justify-center text-[#475569] hover:text-[#0f172a] dark:text-[#a1a1aa] dark:hover:text-[#fafafa] hover:border-slate-400 dark:hover:border-white/30 transition-all duration-200"
