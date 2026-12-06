@@ -88,8 +88,15 @@ export default function ContactSection({ links }) {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a] dark:text-[#fafafa]">
             Get In Touch
           </h2>
-          <p className="mt-2.5 text-sm text-[#475569] dark:text-[#a1a1aa] max-w-lg mx-auto">
-            Open to software development roles, backend projects, and infrastructure collaborations
+          <p className="mt-2.5 text-sm text-[#475569] dark:text-[#a1a1aa] max-w-xl mx-auto leading-relaxed">
+            Looking to hire for a role or need a project built? Reach me directly at{' '}
+            <a
+              href={`mailto:${links.email}`}
+              className="font-medium text-indigo-600 dark:text-purple-400 hover:underline"
+            >
+              {links.email}
+            </a>{' '}
+            or fill out the form — I&apos;ll reply within 24 hours.
           </p>
         </div>
 
