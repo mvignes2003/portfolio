@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Server, Cloud, Workflow } from 'lucide-react';
+import { Cloud, Workflow } from 'lucide-react';
 
 function PhpLogo() {
   return (
@@ -181,21 +181,15 @@ const SKILLS_DATA = [
   { name: 'Laravel', note: 'Web Framework', category: 'backend', Logo: LaravelLogo },
   { name: 'Python', note: 'Basics', category: 'backend', Logo: PythonLogo },
   { name: 'Metabase', note: 'BI & Analytics', category: 'backend', Logo: MetabaseLogo },
-  { name: 'MySQL', note: 'Relational DB', category: 'database', Logo: MysqlLogo },
-  { name: 'PostgreSQL', note: 'Relational DB', category: 'database', Logo: PostgresLogo },
+  { name: 'MySQL', note: 'Relational Database', category: 'database', Logo: MysqlLogo },
+  { name: 'PostgreSQL', note: 'Relational Database', category: 'database', Logo: PostgresLogo },
   { name: 'HTML5', note: 'Markup', category: 'frontend', Logo: Html5Logo },
   { name: 'CSS3', note: 'Styling', category: 'frontend', Logo: Css3Logo },
   { name: 'JavaScript', note: 'Interactivity', category: 'frontend', Logo: JsLogo },
   { name: 'Linux', note: 'OS & CLI', category: 'infra', Logo: LinuxLogo },
-  { name: 'Docker', note: 'Containers', category: 'infra', Logo: DockerLogo },
+  { name: 'Docker', note: 'Containerization', category: 'infra', Logo: DockerLogo },
   { name: 'Git', note: 'Version Control', category: 'infra', Logo: GitLogo },
   { name: 'GitHub', note: 'Code Hosting', category: 'infra', Logo: GithubTechLogo },
-  {
-    name: 'OS & Server Setup',
-    note: 'Provisioning',
-    category: 'infra',
-    Logo: () => <Server className="w-5 h-5 text-indigo-600 dark:text-purple-400" />,
-  },
 ];
 
 export default function SkillsSection() {
@@ -222,7 +216,7 @@ export default function SkillsSection() {
             Skills &amp; Tech Stack
           </h2>
           <p className="mt-2.5 text-sm text-[#475569] dark:text-[#a1a1aa] max-w-lg mx-auto">
-            Technologies, databases, and server tools I use to build and deploy applications
+            Technologies, databases, and tools I use for application development and deployment.
           </p>
         </div>
 

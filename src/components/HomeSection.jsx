@@ -13,19 +13,19 @@ const ABOUT_FOCUS_CARDS = [
   {
     tag: 'Development',
     title: 'Application Development',
-    desc: 'Dynamic PHP & Laravel web applications, clean backend logic, and database architecture.',
+    desc: 'Dynamic PHP & Laravel web applications, backend logic, and database management.',
     icon: Code2,
   },
   {
     tag: 'Operations',
-    title: 'Deployment & Maintenance',
-    desc: 'Taking projects to live servers, configuring environments, and keeping production reliable.',
+    title: 'Application Deployment',
+    desc: 'Working with live application deployments and basic server environment management.',
     icon: Server,
   },
   {
     tag: 'Cloud & Infra',
     title: 'Cloud & DevOps Learning',
-    desc: 'Continuously growing practical skills in Linux administration, DevOps workflows, and AWS Cloud.',
+    desc: 'Building practical knowledge in Linux administration, DevOps practices, and AWS Cloud.',
     icon: Cloud,
   },
 ];
@@ -207,13 +207,13 @@ export default function HomeSection({ scrollTo, socialLinks }) {
               <div className="flex items-start gap-3.5">
                 <span className="w-2 h-2 rounded-full bg-indigo-500/80 dark:bg-purple-400/80 ring-4 ring-indigo-50 dark:ring-purple-500/15 mt-[9px] flex-shrink-0" />
                 <p>
-                  My responsibilities include <span className="font-semibold text-[#0f172a] dark:text-[#fafafa]">backend development, database design, server configuration, live application deployment, and production maintenance</span>. I also work on improving application performance, managing databases, and ensuring reliable application operations.
+                  My work primarily involves <span className="font-semibold text-[#0f172a] dark:text-[#fafafa]">backend development, database design, and application maintenance</span> using PHP and Laravel. I also have practical exposure to Linux server environments and live application deployment.
                 </p>
               </div>
               <div className="flex items-start gap-3.5">
                 <span className="w-2 h-2 rounded-full bg-indigo-500/80 dark:bg-purple-400/80 ring-4 ring-indigo-50 dark:ring-purple-500/15 mt-[9px] flex-shrink-0" />
                 <p>
-                  Alongside my development experience, I&apos;m expanding my technical expertise in <span className="font-semibold text-[#0f172a] dark:text-[#fafafa]">Linux administration, DevOps practices, AWS Cloud, and deployment automation</span> to build a strong foundation in cloud infrastructure and modern software delivery.
+                  Alongside my development experience, I&apos;m expanding my technical knowledge in <span className="font-semibold text-[#0f172a] dark:text-[#fafafa]">Linux administration, DevOps practices, and AWS Cloud</span> to build a strong foundation in cloud infrastructure and modern software delivery.
                 </p>
               </div>
             </div>

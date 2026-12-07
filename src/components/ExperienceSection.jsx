@@ -10,9 +10,9 @@ const EXPERIENCES = [
     period: 'Sep 2025 – Present',
     current: true,
     highlights: [
-      'Developing and maintaining dynamic PHP & Laravel web applications supporting academic and institutional workflows.',
-      'Designing and managing relational databases across MySQL and PostgreSQL, along with operational dashboards in Metabase.',
-      'Handling Linux server configuration, live application deployments, performance tuning, and ongoing production maintenance.',
+      'Developing and maintaining PHP & Laravel web applications supporting academic and institutional workflows.',
+      'Working with MySQL and PostgreSQL databases and developing operational dashboards using Metabase.',
+      'Gaining practical experience in Linux server environments, application deployment, and basic server maintenance.',
     ],
   },
   {
@@ -23,9 +23,9 @@ const EXPERIENCES = [
     period: 'Mar 2025 – Sep 2025',
     current: false,
     highlights: [
-      'Built and tested backend modules and responsive frontend views using PHP, Laravel, HTML, CSS, and JavaScript.',
-      'Assisted with SQL database queries, bug fixes, OS provisioning, and production server setups across institutional systems.',
-      'Supported day-to-day IT infrastructure upkeep, system upgrades, and deployment workflows.',
+      'Gained practical exposure to PHP, Laravel, HTML, CSS, and JavaScript.',
+      'Learned basic SQL queries and database operations.',
+      'Gained experience in basic troubleshooting and software maintenance.',
     ],
   },
 ];

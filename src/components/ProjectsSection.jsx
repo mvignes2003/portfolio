@@ -30,7 +30,7 @@ const PROJECTS = [
     image: inventoryImg,
     alt: 'Inventory Management, procurement forms, and MIS reporting showcase',
     description:
-      'Built multi-step procurement & inventory entry forms (Purchase, Service, Direct Expense, Goods Inward, Office Entry), server-side Yajra DataTables, and automated PDF/Excel MIS reports for Bill Passing, Budget, and Apex tracking.',
+      'Contributed to the development and maintenance of an institutional Inventory Management System. Worked on multi-stage procurement forms, form enhancements, interactive Yajra DataTables, and automated PDF/Excel MIS reports for Bill Passing, Budget, and Apex tracking.',
     tech: ['Laravel 13', 'PHP 8.3', 'Yajra DataTables', 'DomPDF / Excel', 'MySQL'],
     repoUrl: null,
   },
@@ -44,7 +44,7 @@ const PROJECTS = [
     image: assetImg,
     alt: 'Asset Management and Audit Portal showcase',
     description:
-      'Filament v5 admin portal managing institutional asset lifecycles — assembly, inter-department transfers, utilization tracking, KPI dashboard widgets, and periodic audit workflows.',
+      'Contributed to the development and maintenance of a Filament-based Asset Management portal for institutional asset tracking. Developed multiple asset management forms, implemented form enhancements, and worked on asset-related workflows and administrative functionalities.',
     tech: ['Filament v5', 'Livewire v4', 'Laravel Modules', 'MySQL'],
     repoUrl: null,
   },
@@ -58,7 +58,7 @@ const PROJECTS = [
     image: hrmsImg,
     alt: 'HRMS attendance, leave authorization, and payroll showcase',
     description:
-      'Dedicated Filament HRMS panel handling staff attendance processing, multi-level leave authorizations, LOP tracking, Pay Data, and Salary Calculation reports.',
+      'Contributed to the development and maintenance of a Filament-based HRMS application for institutional staff management. Worked on staff performance management, increment processing, leave management, attendance handling, and related reports.',
     tech: ['Filament v5', 'Livewire v4', 'Spatie Permission', 'MySQL'],
     repoUrl: null,
   },
@@ -72,7 +72,7 @@ const PROJECTS = [
     image: nodepilotImg,
     alt: 'NodePilot RMM cluster topology and real-time agent control showcase',
     description:
-      'Centralized remote monitoring console for machine clusters with Spatie RBAC, Wake/Restart/Shutdown actions, remote screenshots, PowerShell agent packaging, and WebSocket telemetry.',
+      'Centralized remote monitoring console for machine clusters with Wake/Restart/Shutdown actions, remote screenshots, PowerShell agent packaging, and real-time WebSocket telemetry.',
     tech: ['Laravel 13', 'Laravel Reverb', 'Sanctum', 'Node.js WS', 'Tailwind CSS'],
     repoUrl: 'https://github.com/mvignes2003/nodepilot-rmm',
   },
