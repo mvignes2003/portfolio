@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/blog",
+      "destination": "https://mvignes2003.github.io/blog/"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://mvignes2003.github.io/blog/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

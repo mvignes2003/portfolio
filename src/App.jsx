@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  House, User, Briefcase, FolderGit2, Mail, Globe,
+  House, User, Briefcase, FolderGit2, Mail, Globe, BookOpen,
   Sun, Moon, Menu, X
 } from 'lucide-react';
 import HomeSection from './components/HomeSection';
@@ -14,6 +14,7 @@ const PROFILE_LINKS = {
   email: 'mvignes2003@gmail.com',
   github: 'https://github.com/mvignes2003',
   linkedin: 'https://www.linkedin.com',
+  blog: 'https://mvignes2003.github.io/blog/',
 };
 
 // Brand SVGs
@@ -289,6 +290,19 @@ export default function App() {
                 );
               })}
 
+              {/* External Chirpy Tech Blog */}
+              <a
+                href={PROFILE_LINKS.blog}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 text-[#475569] dark:text-[#a1a1aa] hover:text-[#0f172a] dark:hover:text-[#fafafa]"
+              >
+                <span className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4" />
+                  <span>Blog</span>
+                </span>
+              </a>
+
               {/* Vertical Divider */}
               <span className="w-px h-5 bg-slate-200 dark:bg-white/10 mx-2" />
 
@@ -368,6 +382,17 @@ export default function App() {
                   </button>
                 );
               })}
+
+              <a
+                href={PROFILE_LINKS.blog}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-colors text-[#475569] dark:text-[#a1a1aa] hover:bg-[#0f172a]/5 dark:hover:bg-white/5 hover:text-[#0f172a] dark:hover:text-[#fafafa]"
+              >
+                <BookOpen className="w-5 h-5" />
+                <span>Blog</span>
+              </a>
             </motion.div>
           </div>
         )}
@@ -429,6 +454,14 @@ export default function App() {
                   {item.label}
                 </button>
               ))}
+              <a
+                href={PROFILE_LINKS.blog}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-[#475569] hover:text-[#0f172a] dark:text-[#a1a1aa] dark:hover:text-[#fafafa] transition-colors font-medium"
+              >
+                Blog
+              </a>
             </nav>
           </div>
 
