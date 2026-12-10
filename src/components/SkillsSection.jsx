@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cloud, Workflow } from 'lucide-react';
 
 function PhpLogo() {
   return (
@@ -168,6 +167,47 @@ function GithubTechLogo() {
   );
 }
 
+function AwsLogo() {
+  return (
+    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+      <text
+        x="12"
+        y="12.5"
+        textAnchor="middle"
+        className="fill-[#0f172a] dark:fill-white"
+        fontSize="7.4"
+        fontWeight="800"
+        fontFamily="ui-sans-serif, system-ui, sans-serif"
+      >
+        AWS
+      </text>
+      <path
+        d="M5 15.8c4.2 2.4 9.6 2.4 13.8.2"
+        stroke="#FF9900"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M17.2 14.5l2.2 1.1-.8 2.3"
+        stroke="#FF9900"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function GrafanaLogo() {
+  return (
+    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8.2" stroke="#F46800" strokeWidth="1.8" strokeDasharray="3.2 2.2" />
+      <circle cx="12" cy="12" r="4.8" stroke="#FF9830" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="2" fill="#F46800" />
+    </svg>
+  );
+}
+
 const SKILL_TABS = [
   { id: 'all', label: 'All' },
   { id: 'backend', label: 'Backend & BI' },
@@ -190,6 +230,8 @@ const SKILLS_DATA = [
   { name: 'Docker', note: 'Containerization', category: 'infra', Logo: DockerLogo },
   { name: 'Git', note: 'Version Control', category: 'infra', Logo: GitLogo },
   { name: 'GitHub', note: 'Code Hosting', category: 'infra', Logo: GithubTechLogo },
+  { name: 'AWS', note: 'Cloud Platform', category: 'infra', Logo: AwsLogo },
+  { name: 'Grafana', note: 'Monitoring & Metrics', category: 'infra', Logo: GrafanaLogo },
 ];
 
 export default function SkillsSection() {
@@ -281,24 +323,6 @@ export default function SkillsSection() {
             ))}
           </AnimatePresence>
         </motion.div>
-
-        {/* Currently Exploring Strip */}
-        <div className="mt-6 p-4 sm:px-6 rounded-2xl border border-dashed border-indigo-300/80 dark:border-purple-500/30 bg-white/60 dark:bg-[#120e22]/60 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#0f172a] dark:text-[#fafafa]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Currently Exploring</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-white/5 border border-slate-200/90 dark:border-white/10 text-[#334155] dark:text-[#e4e4e7]">
-              <Workflow className="w-3.5 h-3.5 text-indigo-600 dark:text-purple-400" />
-              DevOps Practices
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-white/5 border border-slate-200/90 dark:border-white/10 text-[#334155] dark:text-[#e4e4e7]">
-              <Cloud className="w-3.5 h-3.5 text-amber-500" />
-              AWS Cloud
-            </span>
-          </div>
-        </div>
       </motion.div>
     </section>
   );

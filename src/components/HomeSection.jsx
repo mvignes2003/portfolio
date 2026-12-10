@@ -13,19 +13,19 @@ const ABOUT_FOCUS_CARDS = [
   {
     tag: 'Development',
     title: 'Application Development',
-    desc: 'Dynamic PHP & Laravel web applications, backend logic, and database management.',
+    desc: 'Developing dynamic PHP & Laravel applications, backend functionality, and database operations.',
     icon: Code2,
   },
   {
     tag: 'Operations',
     title: 'Application Deployment',
-    desc: 'Working with live application deployments and basic server environment management.',
+    desc: 'Deploying applications to live servers and working with Linux server environments.',
     icon: Server,
   },
   {
     tag: 'Cloud & Infra',
     title: 'Cloud & DevOps Learning',
-    desc: 'Building practical knowledge in Linux administration, DevOps practices, and AWS Cloud.',
+    desc: 'Exploring DevOps practices and building practical experience with Linux administration and AWS Cloud.',
     icon: Cloud,
   },
 ];
@@ -113,7 +113,7 @@ export default function HomeSection({ scrollTo, socialLinks }) {
             </div>
 
             <p className="mt-4 text-sm sm:text-base text-[#475569] dark:text-[#a1a1aa] leading-relaxed max-w-xl">
-              PHP &amp; Laravel Developer passionate about building dynamic and scalable web applications. Experienced in backend development, database management, and live server deployment. Exploring DevOps, Linux, and AWS Cloud technologies to strengthen my infrastructure and deployment skills.
+              PHP &amp; Laravel Developer passionate about building dynamic and scalable web applications. Experienced in backend development, database management, and live server deployment. Skilled in Linux server environments, application deployment, and cloud infrastructure.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -213,7 +213,7 @@ export default function HomeSection({ scrollTo, socialLinks }) {
               <div className="flex items-start gap-3.5">
                 <span className="w-2 h-2 rounded-full bg-indigo-500/80 dark:bg-purple-400/80 ring-4 ring-indigo-50 dark:ring-purple-500/15 mt-[9px] flex-shrink-0" />
                 <p>
-                  Alongside my development experience, I&apos;m expanding my technical knowledge in <span className="font-semibold text-[#0f172a] dark:text-[#fafafa]">Linux administration, DevOps practices, and AWS Cloud</span> to build a strong foundation in cloud infrastructure and modern software delivery.
+                  Alongside my development experience, I&apos;m expanding my technical knowledge in <span className="font-semibold text-[#0f172a] dark:text-[#fafafa]">Linux administration, DevOps practices, and Cloud Computing</span> to build a strong foundation in cloud infrastructure and modern software delivery.
                 </p>
               </div>
             </div>
