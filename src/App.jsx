@@ -13,7 +13,7 @@ import ContactSection from './components/ContactSection';
 const PROFILE_LINKS = {
   email: 'mvignes2003@gmail.com',
   github: 'https://github.com/mvignes2003',
-  linkedin: 'https://www.linkedin.com',
+  linkedin: 'https://www.linkedin.com/in/vignesh-m-29872b354',
   blog: 'https://mvignes2003.github.io/blog/',
 };
 
